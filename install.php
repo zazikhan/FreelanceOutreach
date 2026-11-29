@@ -14,6 +14,7 @@ $checks = [
     'pdo_mysql extension' => extension_loaded('pdo_mysql'),
     'curl extension (or allow_url_fopen)' => extension_loaded('curl') || ini_get('allow_url_fopen'),
     'mbstring extension' => extension_loaded('mbstring'),
+    'openssl extension' => extension_loaded('openssl'),
     'app/ folder writable' => is_writable($appDir),
 ];
 $ok = !in_array(false, $checks, true);
