@@ -861,3 +861,6 @@ main{padding-top:8px}
 .devcredit a{color:inherit;text-decoration:none;font-weight:600}.devcredit a:hover{color:var(--gold-ink);text-decoration:underline}
 .appfoot{margin-top:28px;padding:14px 0 4px;border-top:1px solid var(--line-2)}
 .auth .formside{grid-template-rows:1fr auto}.auth .formside .devcredit{align-self:end;padding-top:20px}
+@media (min-width:861px){.topbar{background:var(--bg);box-shadow:0 1px 0 var(--line-2)}}
+.top-head,.top-head .db-head-actions{flex-wrap:nowrap}.top-head .btn{white-space:nowrap}
+@media (max-width:1280px){.top-head .db-head-actions .pill{display:none}}
