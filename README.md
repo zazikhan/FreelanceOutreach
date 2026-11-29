@@ -35,7 +35,7 @@ PHP + MySQL/MariaDB, no frameworks, no build step. It runs on shared hosting or 
 3. Web server setup:
    - **Apache:** the included `.htaccess` files handle routing and block `app/` and `storage/`.
    - **nginx:** send unknown paths to `/index.php?r=<path>`. Return 404 for `/app/`, `/storage/` and dotfiles, and pass only `index.php`, `cron.php` and `install.php` to PHP.
-4. Open `https://your-domain/install.php` and fill in the database details and an admin login. The installer creates the tables and writes `app/config.php` with freshly generated secret keys. It then deletes itself.
+4. Open `https://your-domain/install.php` and fill in the database details and an admin login. The installer checks the required PHP extensions above (including `openssl`, which encrypts the reply-mailbox password at rest), creates the tables and writes `app/config.php` with freshly generated secret keys. It then deletes itself.
 5. Add a cron job that runs every minute as the PHP user:
    ```
    * * * * * /usr/bin/php /var/www/outreach/cron.php
@@ -63,6 +63,10 @@ Cold email is regulated (CAN-SPAM, GDPR/PECR, CASL and others).
 - Honour opt-outs (this is automatic).
 - Only email relevant business contacts.
 - Keep bounces and complaints low, or your sending provider may suspend you.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local setup and how to submit a pull request.
 
 ## Credits
 
